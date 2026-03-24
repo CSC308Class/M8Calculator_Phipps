@@ -21,9 +21,16 @@ class ViewController: UIViewController {
     @IBAction func operatorButton(_ sender: Any) {
         let actionSheet = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
         
-        //let plusAction = UIAlertAction(title: "+(plus)", style: .default, handler: {(action: UIAlertAction)->() in
-         //   self.selectOperator.setTitle("+", for: .normal)
-        //})
+        var action = UIAlertAction(title: "+(plus)", style: .default, handler: {(action: UIAlertAction)->() in
+            self.selectOperator.setTitle("+", for: .normal)
+        })
+        
+        action = UIAlertAction(title: "+(plus)", style: .default, handler: {_ in
+            self.selectOperator.setTitle("+", for: .normal)
+        })
+        
+        //UIAlertAction(title: )
+        
         let plusAction =  UIAlertAction(title: "+", style: .default){_ in self.selectOperator.setTitle("+", for: .normal)}
         actionSheet.addAction(plusAction)
         present(actionSheet, animated: true)
@@ -38,18 +45,27 @@ class ViewController: UIViewController {
     
     @IBOutlet weak var resultLabel: UITextField!
     
+    func showAlert(title: String, message: String){
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+        present(alert, animated: true)
+    }
+    
     @IBAction func resultButton(_ sender: Any) {
         //let op1 = Int(operand1TextField.text!)!
         //let op2 = Int(operand2TextField.text!)!
         //let op = selectOperator.title(for: .normal)!
         
         guard let op1 = operand1TextField.text, let a = Int(op1) else{
+            showAlert(title: "Error", message: "Please enter a number!")
             return
         }
         guard let op2 = operand2TextField.text, let b = Int(op2) else{
+            showAlert(title: "Error", message: "Please enter a number!")
             return
         }
         guard let op = selectOperator.title(for: .normal) else{
+            showAlert(title: "Error", message: "Please select an operator!")
             return
         }
         
