@@ -18,27 +18,40 @@ class ViewController: UIViewController {
     
     @IBOutlet weak var selectOperator: UIButton!
     
+    var selectedOperator: Operator?
+    
     @IBAction func operatorButton(_ sender: Any) {
         let actionSheet = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
         
-        var action = UIAlertAction(title: "+(plus)", style: .default, handler: {(action: UIAlertAction)->() in
-            self.selectOperator.setTitle("+", for: .normal)
-        })
+        //var action = UIAlertAction(title: "+(plus)", style: .default, handler: {(action: UIAlertAction)->() in
+        //    self.selectOperator.setTitle("+", for: .normal)
+        //})
         
-        action = UIAlertAction(title: "+(plus)", style: .default, handler: {_ in
-            self.selectOperator.setTitle("+", for: .normal)
-        })
+       // action = UIAlertAction(title: "+(plus)", style: .default, handler: {_ in
+        //    self.selectOperator.setTitle("+", for: .normal)
+        //})
         
-        //UIAlertAction(title: )
         
-        let plusAction =  UIAlertAction(title: "+", style: .default){_ in self.selectOperator.setTitle("+", for: .normal)}
+        let plusAction =  UIAlertAction(title: "+", style: .default){
+            _ in self.selectOperator.setTitle("+", for: .normal)
+            self.selectedOperator = .plus
+        } //"+" "+ "
         actionSheet.addAction(plusAction)
         present(actionSheet, animated: true)
-        let minusAction =  UIAlertAction(title: "-", style: .default){_ in self.selectOperator.setTitle("-", for: .normal)}
+        let minusAction =  UIAlertAction(title: "-", style: .default){
+            _ in self.selectOperator.setTitle("-", for: .normal)
+            self.selectedOperator = .minus
+        }
         actionSheet.addAction(minusAction)
-        let multiplyAction =  UIAlertAction(title: "*", style: .default){_ in self.selectOperator.setTitle("*", for: .normal)}
+        let multiplyAction =  UIAlertAction(title: "*", style: .default){
+            _ in self.selectOperator.setTitle("*", for: .normal)
+            self.selectedOperator = .multiply
+        }
         actionSheet.addAction(multiplyAction)
-        let divideAction =  UIAlertAction(title: "/", style: .default){_ in self.selectOperator.setTitle("/", for: .normal)}
+        let divideAction =  UIAlertAction(title: "/", style: .default){
+            _ in self.selectOperator.setTitle("/", for: .normal)
+            self.selectedOperator = .divide
+        }
         actionSheet.addAction(divideAction)
         present(actionSheet, animated: true)
     }
@@ -57,14 +70,16 @@ class ViewController: UIViewController {
         //let op = selectOperator.title(for: .normal)!
         
         guard let op1 = operand1TextField.text, let a = Int(op1) else{
+            operand1TextField.becomeFirstResponder()
             showAlert(title: "Error", message: "Please enter a number!")
             return
         }
         guard let op2 = operand2TextField.text, let b = Int(op2) else{
+            operand2TextField.becomeFirstResponder()
             showAlert(title: "Error", message: "Please enter a number!")
             return
         }
-        guard let op = selectOperator.title(for: .normal) else{
+        guard let op = selectedOperator else{
             showAlert(title: "Error", message: "Please select an operator!")
             return
         }
@@ -93,19 +108,24 @@ class ViewController: UIViewController {
         
         var result:Int? = nil
         switch(op){
-        case "+":
+        case .plus:
             result = a + b
-        case "-":
+        case .minus:
             result = a - b
-        case "*":
+        case .multiply:
             result = a * b
-        case "/":
+        case .divide:
             result = a / b
-        default:
-            print("Invalid Operator")
         }
         
-        resultLabel.text = "\(result)"
+        resultLabel.text = "\(result!)"
+        
+        if operand1TextField.isFirstResponder{
+            operand1TextField.resignFirstResponder()
+        }
+        else{
+            operand2TextField.resignFirstResponder()
+        }
         
         /*
         if let op1 = operand1TextField.text{
@@ -148,6 +168,11 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        operand1TextField.becomeFirstResponder()
     }
 
 

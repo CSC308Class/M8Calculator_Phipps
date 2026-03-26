@@ -12,7 +12,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		2836C0472F291E3D0028EC42 /* Exceptions for "M2Calculator_Phipps" folder in "M2Calculator_Phipps" target */ = {
+		283F5FAD2F758AE6003CBBC5 /* Exceptions for "M2Calculator_Phipps" folder in "M2Calculator_Phipps" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -22,10 +22,10 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		2836C0372F291E3B0028EC42 /* M2Calculator_Phipps */ = {
+		283F5FA52F758AE6003CBBC5 /* M2Calculator_Phipps */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				2836C0472F291E3D0028EC42 /* Exceptions for "M2Calculator_Phipps" folder in "M2Calculator_Phipps" target */,
+				283F5FAD2F758AE6003CBBC5 /* Exceptions for "M2Calculator_Phipps" folder in "M2Calculator_Phipps" target */,
 			);
 			path = M2Calculator_Phipps;
 			sourceTree = "<group>";
@@ -47,7 +47,7 @@
 			isa = PBXGroup;
 			children = (
 				2836C04D2F29245E0028EC42 /* M2SwiftBasics_Phipps.playground */,
-				2836C0372F291E3B0028EC42 /* M2Calculator_Phipps */,
+				283F5FA52F758AE6003CBBC5 /* M2Calculator_Phipps */,
 				2836C0362F291E3B0028EC42 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -76,7 +76,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				2836C0372F291E3B0028EC42 /* M2Calculator_Phipps */,
+				283F5FA52F758AE6003CBBC5 /* M2Calculator_Phipps */,
 			);
 			name = M2Calculator_Phipps;
 			packageProductDependencies = (
